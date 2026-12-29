@@ -1,0 +1,36 @@
+html:not([data-jk-preview]) [data-jk-filtered] {
+  display: none !important;
+}
+html[data-jk-clean-search] :is(
+  .search-panel .trending, .search-panel .trendings-double, .search-panel .trendings-single,
+  .search-panel .trending-item, .search-panel .hot-search, .search-panel .search-hot,
+  .search-panel .hotword-list, .search-panel .hot-list, .nav-search-panel .trending,
+  .search-input-container .trending, .center-search-container .trending,
+  .search-panel:has(> .trending:only-child), .bili-dyn-search-trendings,
+  .bili-search-trending, .bili-search-trendings, .search-loupe .trending,
+  .bili-dyn-search__trendings, .search-hot-list, .hot-search-list
+) {
+  display: none !important;
+}
+html[data-jk-clean-search] input.nav-search-input:not([data-jk-prompt])::placeholder,
+html[data-jk-clean-search] #nav-searchform input:not([data-jk-prompt])::placeholder {
+  color: transparent !important;
+}
+
+
+html:not([data-jk-preview]) [data-jk-ordered] { order:var(--jk-order) !important; }
+html:not([data-jk-preview]) [data-jk-priority] :is(
+  .bili-video-card__info--tit,.bili-video-card__title,.video-name,.info .title,.video-title
+)::before {
+  content:"优先";
+  display:inline-block;
+  font-size:11px;
+  font-weight:600;
+  line-height:16px;
+  vertical-align:1px;
+  margin-right:5px;
+  padding:0 5px;
+  border-radius:5px;
+  background:#ffebf2;
+  color:#bf2352;
+}

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>净看 · B 站视频筛选</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="settings.js" defer></script>
+  <script src="prompt.js" defer></script>
+  <script src="interests.js" defer></script>
+  <script src="editor.js" defer></script>
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <header>
+    <img src="icons/128.png" width="31" height="31" alt="">
+    <h1>净看</h1><span class="product">B 站视频筛选</span>
+    <span id="saved" role="status" aria-live="polite">读取中</span>
+  </header>
+  <nav aria-label="筛选方式">
+    <button id="basicTab" type="button" aria-pressed="true">常规筛选</button>
+    <button id="promptTab" type="button" aria-pressed="false">提示词筛选<span id="activeDot" hidden></span></button>
+  </nav>
+  <main>
+    <section class="panel" id="promptPage" aria-label="本地提示词筛选" hidden>
+      <div id="promptEditor"></div>
+      <div class="guidance">筛选在本地完成。仅开启主动推荐或点击搜索时，才将显示的关键词交给 B 站。</div>
+    </section>
+    <section class="clock panel" aria-labelledby="time-title">
+      <label class="row">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+        <span class="title" id="time-title">最短视频时长</span>
+        <span id="override" hidden></span>
+        <input type="checkbox" class="switch" id="durationEnabled" role="switch" checked>
+      </label>
+      <div id="overrideHint" class="guidance" hidden>提示词中的时长优先生效。暂停或清空提示词即可恢复手动设置。</div>
+      <fieldset id="time-controls" aria-label="时长设置">
+        <div class="stepper">
+          <button type="button" id="minus" aria-label="减少一分钟"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+          <label class="value"><input type="number" id="minutes" min="1" max="1440" step="1" value="10" inputmode="numeric" aria-label="最短时长，单位为分钟"><span>分钟</span></label>
+          <button type="button" id="plus" aria-label="增加一分钟"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+        </div>
+        <div class="presets" aria-label="常用时长（分钟）">
+          <button data-time="3">3</button><button data-time="5">5</button>
+          <button data-time="10" aria-pressed="true">10</button><button data-time="15">15</button>
+          <button data-time="30">30</button><button data-time="60">60</button>
+        </div>
+      </fieldset>
+      <label class="strict"><input type="checkbox" id="hideUnknown">也隐藏读不到时长的视频</label>
+      <label class="strict"><input type="checkbox" id="showQuick" checked>在 B 站页面右侧显示时长按钮</label>
+    </section>
+    <section class="options panel" aria-label="其他筛选">
+      <label class="row">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7.5 10.5h6"/></svg>
+        <span class="copy"><span class="title">隐藏热搜</span><span class="hint">隐藏热搜榜和搜索框推荐词</span></span>
+        <input type="checkbox" class="switch" id="hideHot" role="switch" checked>
+      </label>
+      <label class="row">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 5 8.5-3 8.5 3v6c0 5.1-4 9.1-8.5 11-4.5-1.9-8.5-5.9-8.5-11zM8.5 11.6l2.3 2.4 4.7-5"/></svg>
+        <span class="copy"><span class="title">过滤疑似低质视频</span><span class="hint">按规则识别营销短片、搬运和短新闻</span></span>
+        <input type="checkbox" class="switch" id="qualityEnabled" role="switch" checked>
+      </label>
+    </section>
+    <section class="summary" id="summary" aria-label="当前页面" hidden>
+      <span class="stat" id="stat"></span>
+      <button id="preview" type="button" hidden>暂时显示</button>
+    </section>
+  </main>
+  <footer>
+    <span id="note">动态和个人空间免筛选</span>
+    <button id="reset" type="button">恢复默认</button>
+  </footer>
+</body>
+</html>

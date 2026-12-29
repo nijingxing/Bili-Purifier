@@ -1,0 +1,72 @@
+{
+  "manifest_version": 3,
+  "name": "净看 · B 站视频筛选",
+  "version": "1.3.1",
+  "description": "按提示词筛选和优先展示视频，可选在首页主动补充 B 站搜索结果。支持时长、低质过滤与隐藏热搜，保留动态和个人空间。",
+  "minimum_chrome_version": "111",
+  "permissions": [
+    "storage"
+  ],
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_title": "净看 · B 站视频筛选",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.bilibili.com/v/popular/*"
+      ],
+      "js": [
+        "popular.js"
+      ],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://www.bilibili.com/*",
+        "https://bilibili.com/*",
+        "https://search.bilibili.com/*",
+        "https://t.bilibili.com/*",
+        "https://live.bilibili.com/*",
+        "https://bangumi.bilibili.com/*"
+      ],
+      "js": [
+        "settings.js",
+        "quality.js",
+        "rules.js",
+        "prompt.js",
+        "interests.js",
+        "rank.js",
+        "editor.js",
+        "quick.js",
+        "shelf.js",
+        "active.js",
+        "content.js"
+      ],
+      "css": [
+        "filter.css"
+      ],
+      "run_at": "document_start",
+      "world": "ISOLATED"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "host_permissions": [
+    "https://search.bilibili.com/*"
+  ]
+}
